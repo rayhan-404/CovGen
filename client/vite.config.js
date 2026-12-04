@@ -13,4 +13,9 @@ export default defineConfig({
       '@': srcPath,
     },
   },
+  server: {
+    proxy: {
+      '/api': 'http://localhost:5000',
+    },
+  },
 })

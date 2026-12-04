@@ -1,9 +1,10 @@
-"use client";
-
+'use client';
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Coffee } from 'lucide-react';
+/**
+ * Warm footer strip (Figma "Coffee support section") + sticky footer bar.
+ * Place inside a `min-h-screen flex flex-col` page wrapper; uses mt-auto.
+ */
 export function CoffeeFooter({ userName }) {
-  return (
-    <footer className="border-t border-cov-line bg-white/70 px-4 py-5 text-center text-sm text-muted-foreground">
-      CovGen {userName ? `- Welcome, ${userName}` : ""}
-    </footer>
-  );
+    return (_jsx("footer", { className: "mt-auto", children: _jsxs("div", { className: "mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6", children: [_jsxs("section", { className: "cov-banner relative overflow-hidden rounded-[28px] px-8 py-10 sm:px-14 text-white shadow-[0_18px_40px_-18px_rgba(232,85,30,0.5)]", "aria-label": "Support CovGen", children: [_jsx("span", { className: "pointer-events-none absolute -top-14 -left-6 h-44 w-44 rounded-full bg-cov-orange-light/90", "aria-hidden": true }), _jsx("span", { className: "pointer-events-none absolute -bottom-20 right-16 h-56 w-56 rounded-full bg-cov-orange-light/60", "aria-hidden": true }), _jsxs("div", { className: "relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center", children: [_jsx("h2", { className: "font-script text-3xl sm:text-4xl font-bold", children: "Heyy... Enjoying This Tool?" }), _jsxs("a", { href: "https://www.buymeacoffee.com/", target: "_blank", rel: "noopener noreferrer", className: "group flex items-center gap-4", "aria-label": "Buy me a coffee", children: [_jsxs("span", { className: "hidden sm:block text-right leading-tight", children: [_jsx("span", { className: "block text-lg font-extrabold tracking-widest", children: "BUY ME A" }), _jsx("span", { className: "block text-lg font-extrabold tracking-widest", children: "COFFEE" })] }), _jsx("span", { className: "flex h-16 w-16 items-center justify-center rounded-full bg-cov-orange-light transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105", children: _jsx(Coffee, { className: "h-8 w-8 text-cov-orange-dark", strokeWidth: 2.2 }) })] })] })] }), _jsxs("div", { className: "flex flex-col items-center justify-between gap-2 pt-5 text-[13px] text-muted-foreground sm:flex-row", children: [_jsxs("p", { children: ["\u00A9 ", new Date().getFullYear(), " CovGen \u2014 University Cover Page Generator & Question Bank"] }), _jsxs("p", { children: ["Made with care", userName ? ` for ${userName}` : '', " \u00B7 Clean covers in seconds"] })] })] }) }));
 }

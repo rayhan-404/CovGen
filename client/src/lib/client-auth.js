@@ -1,3 +1,11 @@
+/**
+ * Client-side session token helpers.
+ *
+ * The httpOnly cookie remains the primary session mechanism, but browsers
+ * block cookies inside cross-origin iframes (e.g. the preview panel). To
+ * stay logged in there as well, login/register also return the JWT, which
+ * the client stores in localStorage and sends as `Authorization: Bearer`.
+ */
 const TOKEN_KEY = 'covgen_token';
 export function getStoredToken() {
     if (typeof window === 'undefined')

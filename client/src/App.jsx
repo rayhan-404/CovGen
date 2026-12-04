@@ -1,6 +1,6 @@
 'use client';
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -10,6 +10,7 @@ import { SiteHeader, useSessionUser } from '@/components/SiteHeader';
 import { HeroBanner } from '@/components/HeroBanner';
 import { CoffeeFooter } from '@/components/CoffeeFooter';
 import { DEPARTMENTS } from '@/data/departments';
+import { LOCAL_COVER_STYLES } from '@/data/cover-styles';
 import { DeptSection } from '@/components/DeptSection';
 /** CSS exam-paper visual for the hero banner (Figma left side). */
 function ExamVisual() {
@@ -17,24 +18,10 @@ function ExamVisual() {
 }
 export default function HomePage() {
     const { user, loading: userLoading } = useSessionUser();
-    const [styles, setStyles] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [styles] = useState(LOCAL_COVER_STYLES);
+    const loading = false;
     const [deptFilter, setDeptFilter] = useState('ALL');
     const [query, setQuery] = useState('');
-    useEffect(() => {
-        let alive = true;
-        fetch('/api/styles')
-            .then((r) => r.json())
-            .then((d) => {
-            if (alive)
-                setStyles(Array.isArray(d.styles) ? d.styles : []);
-        })
-            .catch(() => alive && setStyles([]))
-            .finally(() => alive && setLoading(false));
-        return () => {
-            alive = false;
-        };
-    }, []);
     const filtered = useMemo(() => {
         const q = query.trim().toLowerCase();
         return styles.filter((s) => {

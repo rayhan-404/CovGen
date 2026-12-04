@@ -3,12 +3,15 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { LayoutGrid, LogOut, ShieldCheck, UserRound } from 'lucide-react';
-import { authHeaders, clearStoredToken } from '@/lib/client-auth';
+import { authHeaders, clearStoredToken, getStoredToken } from '@/lib/client-auth';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, } from '@/components/ui/dropdown-menu';
 export function useSessionUser() {
     const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(() => Boolean(getStoredToken()));
     useEffect(() => {
+        if (!getStoredToken()) {
+            return;
+        }
         let alive = true;
         fetch('/api/auth/me', { headers: authHeaders(), cache: 'no-store' })
             .then((r) => r.json())
