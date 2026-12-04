@@ -115,7 +115,7 @@ export function buildPreviewDocument(html, values) {
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: #f0ece6; -webkit-font-smoothing: antialiased; }
-  body { display: flex; justify-content: center; padding: 24px 8px; }
+  body { display: flex; justify-content: center; padding: 24px 0; }
 </style>
 </head>
 <body>

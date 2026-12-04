@@ -46,8 +46,11 @@ function StepIndicator({ step }) {
 function FieldInput({ field, value, onChange, error, }) {
     const key = field.key.toLowerCase();
     const inputCls = `h-11 rounded-xl border-input bg-cov-cream/40 pl-10 text-[15px] ${error ? 'border-destructive ring-2 ring-destructive/30' : ''}`;
+    if (field.options) {
+        return (_jsxs(Select, { value: value, onValueChange: onChange, children: [_jsx(SelectTrigger, { className: `${inputCls} pl-3`, children: _jsx(SelectValue, { placeholder: field.label }) }), _jsx(SelectContent, { children: field.options.map((option) => (_jsx(SelectItem, { value: option.value, children: option.label }, option.value))) })] }));
+    }
     if (key === 'assignmenttype') {
-        return (_jsxs(Select, { value: value, onValueChange: onChange, children: [_jsx(SelectTrigger, { className: `${inputCls} pl-3`, children: _jsxs("span", { className: "flex w-full items-center gap-2", children: [_jsx(FileText, { className: "h-4 w-4 shrink-0 text-muted-foreground" }), _jsx(SelectValue, { placeholder: "Select type" })] }) }), _jsx(SelectContent, { children: ['Assignment', 'Lab Report', 'Presentation', 'Term Paper', 'Project Report'].map((t) => (_jsx(SelectItem, { value: t.toUpperCase(), children: t }, t))) })] }));
+        return (_jsxs(Select, { value: value, onValueChange: onChange, children: [_jsx(SelectTrigger, { className: `${inputCls} pl-3`, children: _jsxs("span", { className: "flex w-full items-center gap-2", children: [_jsx(FileText, { className: "h-4 w-4 shrink-0 text-muted-foreground" }), _jsx(SelectValue, { placeholder: "Select type" })] }) }), _jsx(SelectContent, { children: ['Assignment', 'Lab Report', 'Presentation', 'Term Paper', 'Project Report'].map((t) => (_jsx(SelectItem, { value: t, children: t }, t))) })] }));
     }
     if (key.includes('designation')) {
         return (_jsx(Textarea, { value: value, onChange: (e) => onChange(e.target.value), placeholder: "e.g. Assistant Professor", rows: 2, className: `rounded-xl border-input bg-cov-cream/40 pl-10 pt-3 text-[15px] ${error ? 'border-destructive ring-2 ring-destructive/30' : ''}` }));
@@ -106,28 +109,28 @@ function EditorInner() {
             const k = f.key.toLowerCase();
             if (f.auto) {
                 if (k === 'studentname')
-                    init[f.key] = profile?.name || '';
+                    init[f.key] = profile?.name || f.defaultValue || '';
                 else if (k === 'studentid')
-                    init[f.key] = profile?.studentId || '';
+                    init[f.key] = profile?.studentId || f.defaultValue || '';
                 else if (k === 'department')
-                    init[f.key] = profile?.department || '';
+                    init[f.key] = profile?.department || f.defaultValue || '';
                 else if (k === 'section')
-                    init[f.key] = profile?.section || '';
+                    init[f.key] = profile?.section || f.defaultValue || '';
                 else if (k === 'semester')
-                    init[f.key] = profile?.semester || '';
+                    init[f.key] = profile?.semester || f.defaultValue || '';
                 else if (k === 'universityname')
-                    init[f.key] = profile?.university || 'North Western University';
+                    init[f.key] = profile?.university || f.defaultValue || 'North Western University';
                 else
                     init[f.key] = '';
             }
             else if (k === 'assignmenttype')
-                init[f.key] = 'ASSIGNMENT';
+                init[f.key] = f.defaultValue || 'Assignment';
             else if (k === 'submissiondate')
-                init[f.key] = todayDDMMYYYY();
+                init[f.key] = f.defaultValue || todayDDMMYYYY();
             else if (k === 'departmentfull')
-                init[f.key] = DEPT_FULL_NAMES[profile?.department || ''] || '';
+                init[f.key] = DEPT_FULL_NAMES[profile?.department || ''] || f.defaultValue || '';
             else
-                init[f.key] = '';
+                init[f.key] = f.defaultValue || '';
         }
         // overlay the user's saved draft (if any) so a refresh keeps their work
         if (styleId) {
@@ -136,8 +139,11 @@ function EditorInner() {
                 if (saved) {
                     const draft = JSON.parse(saved);
                     for (const [k, v] of Object.entries(draft)) {
-                        if (typeof v === 'string' && v)
-                            init[k] = v;
+                        if (typeof v === 'string' && v) {
+                            init[k] = k === 'assignmentType' && v.toUpperCase() === 'ASSIGNMENT'
+                                ? 'Assignment'
+                                : v;
+                        }
                     }
                 }
             }
@@ -283,28 +289,28 @@ function EditorInner() {
             const k = f.key.toLowerCase();
             if (f.auto) {
                 if (k === 'studentname')
-                    init[f.key] = profile?.name || '';
+                    init[f.key] = profile?.name || f.defaultValue || '';
                 else if (k === 'studentid')
-                    init[f.key] = profile?.studentId || '';
+                    init[f.key] = profile?.studentId || f.defaultValue || '';
                 else if (k === 'department')
-                    init[f.key] = profile?.department || '';
+                    init[f.key] = profile?.department || f.defaultValue || '';
                 else if (k === 'section')
-                    init[f.key] = profile?.section || '';
+                    init[f.key] = profile?.section || f.defaultValue || '';
                 else if (k === 'semester')
-                    init[f.key] = profile?.semester || '';
+                    init[f.key] = profile?.semester || f.defaultValue || '';
                 else if (k === 'universityname')
-                    init[f.key] = profile?.university || 'North Western University';
+                    init[f.key] = profile?.university || f.defaultValue || 'North Western University';
                 else
                     init[f.key] = '';
             }
             else if (k === 'assignmenttype')
-                init[f.key] = 'ASSIGNMENT';
+                init[f.key] = f.defaultValue || 'Assignment';
             else if (k === 'submissiondate')
-                init[f.key] = todayDDMMYYYY();
+                init[f.key] = f.defaultValue || todayDDMMYYYY();
             else if (k === 'departmentfull')
-                init[f.key] = DEPT_FULL_NAMES[profile?.department || ''] || '';
+                init[f.key] = DEPT_FULL_NAMES[profile?.department || ''] || f.defaultValue || '';
             else
-                init[f.key] = '';
+                init[f.key] = f.defaultValue || '';
         }
         setValues(init);
         toast.info('Form reset to defaults.');
