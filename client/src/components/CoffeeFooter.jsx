@@ -57,12 +57,12 @@ export function CoffeeFooter({ userName }) {
                         }`}
                     >
                         <div className="min-h-0 overflow-hidden">
-                            <div className="rounded-2xl border border-white/25 bg-white p-4 shadow-xl sm:p-5">
+                            <div className="rounded-2xl border border-cov-orange-light/60 bg-cov-cream-deep p-4 shadow-xl sm:p-5">
                                 <div className="grid gap-3 sm:grid-cols-3">
                                     {paymentMethods.map((method) => (
                                         <div
                                             key={method.name}
-                                            className="flex min-h-20 items-center justify-center gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"
+                                            className="flex min-h-20 items-center justify-center gap-4 rounded-xl border border-cov-line bg-cov-cream px-4 py-3"
                                         >
                                             <img src={method.logo} alt={`${method.name} logo`} className="h-10 w-16 object-contain" />
                                             <span className="font-mono text-[15px] font-bold text-slate-800">{method.number}</span>
