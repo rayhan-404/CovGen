@@ -12,6 +12,8 @@ export function QuestionCard({ q }) {
     const dept = getDept(q.department);
     const [busy, setBusy] = useState(false);
     async function downloadPdf() {
+        if (q.isSample)
+            return;
         setBusy(true);
         try {
             const res = await fetch(`/api/questions/${q._id}/download`, { method: 'POST' });

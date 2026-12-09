@@ -1,6 +1,6 @@
 'use client';
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Sparkles } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -10,6 +10,13 @@ import { HeroBanner } from '@/components/HeroBanner';
 import { CoffeeFooter } from '@/components/CoffeeFooter';
 import { DEPARTMENTS } from '@/data/departments';
 import { QuestionCard } from '@/components/question/question-card';
+const SAMPLE_QUESTIONS = [
+    { _id: 'sample-cse-1', department: 'CSE', year: '2025', term: 'Spring', title: 'Data Structures and Algorithms', courseCode: 'CSE-2203', examType: 'MID TERM', downloads: 00, isSample: true },
+    { _id: 'sample-cse-2', department: 'CSE', year: '2024', term: 'Fall', title: 'Database Management Systems', courseCode: 'CSE-3105', examType: 'SEM FINAL', downloads: 00, isSample: true },
+    { _id: 'sample-eee-1', department: 'EEE', year: '2025', term: 'Fall', title: 'Electrical Circuit Theory', courseCode: 'EEE-2101', examType: 'FINAL', downloads: 00, isSample: true },
+    { _id: 'sample-civil-1', department: 'CIVIL', year: '2024', term: 'Spring', title: 'Surveying and Levelling', courseCode: 'CE-1203', examType: 'MID TERM', downloads: 00, isSample: true },
+    { _id: 'sample-bba-1', department: 'BBA', year: '2025', term: 'Spring', title: 'Principles of Marketing', courseCode: 'BBA-2204', examType: 'SEM FINAL', downloads: 00, isSample: true },
+];
 /** Tilted final-examination paper visual (Figma stats section). */
 function ExamPaperVisual() {
     return (_jsx("div", { className: "relative hidden h-[120px] w-[120px] shrink-0 md:block", "aria-hidden": true, children: _jsxs("div", { className: "absolute inset-0 rotate-[-9deg] rounded-lg bg-white p-3 shadow-[0_18px_36px_-14px_rgba(90,30,5,0.4)] ring-1 ring-black/5", children: [_jsx("p", { className: "text-center text-[6px] font-bold tracking-widest text-neutral-500", children: "NORTH WESTERN UNIVERSITY" }), _jsx("p", { className: "mt-1 text-center text-[8px] font-extrabold tracking-wide text-neutral-900", children: "FINAL EXAMINATION" }), _jsx("p", { className: "text-center text-[5px] text-neutral-500", children: "FALL SEMESTER" }), _jsx("div", { className: "mt-2 space-y-1.5", children: Array.from({ length: 9 }).map((_, i) => (_jsxs("div", { className: "flex items-center gap-1.5", children: [_jsxs("span", { className: "text-[5px] font-bold text-neutral-400", children: [i + 1, "."] }), _jsx("div", { className: "h-[2.5px] flex-1 rounded-full bg-neutral-200" })] }, i))) }), _jsx("p", { className: "mt-2 text-center text-[4.5px] text-neutral-400", children: "Course: CSE-1101 \u00B7 Time: 3 Hours" })] }) }));
@@ -19,31 +26,17 @@ function StatChip({ value, label, accent }) {
 }
 export default function QuestionBankPage() {
     const { user } = useSessionUser();
-    const [questions, setQuestions] = useState([]);
-    const [stats, setStats] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const questions = SAMPLE_QUESTIONS;
+    const stats = {
+        papers: questions.length,
+        latest: 'Fall 2025',
+        departments: new Set(questions.map((question) => question.department)).size,
+    };
+    const loading = false;
     const [deptFilter, setDeptFilter] = useState('ALL');
     const [yearFilter, setYearFilter] = useState('ALL');
     const [termFilter, setTermFilter] = useState('ALL');
     const [query, setQuery] = useState('');
-    useEffect(() => {
-        let alive = true;
-        Promise.all([
-            fetch('/api/questions').then((r) => r.json()),
-            fetch('/api/stats').then((r) => r.json()),
-        ])
-            .then(([qd, sd]) => {
-            if (!alive)
-                return;
-            setQuestions(Array.isArray(qd.questions) ? qd.questions : []);
-            setStats(sd);
-        })
-            .catch(() => alive && setLoading(false))
-            .finally(() => alive && setLoading(false));
-        return () => {
-            alive = false;
-        };
-    }, []);
     // distinct years/terms present in the data (sorted newest first)
     const years = useMemo(() => Array.from(new Set(questions.map((q) => q.year).filter(Boolean))).sort((a, b) => Number(a) && Number(b) ? Number(b) - Number(a) : b.localeCompare(a)), [questions]);
     const terms = useMemo(() => Array.from(new Set(questions.map((q) => q.term).filter(Boolean))), [questions]);
