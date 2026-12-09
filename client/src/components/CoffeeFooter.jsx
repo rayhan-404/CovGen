@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ChevronDown, Coffee, Copy } from 'lucide-react';
+import { ChevronDown, Coffee } from 'lucide-react';
 
 /**
  * Warm footer strip (Figma "Coffee support section") + sticky footer bar.
@@ -7,23 +7,12 @@ import { Check, ChevronDown, Coffee, Copy } from 'lucide-react';
  */
 export function CoffeeFooter({ userName }) {
     const [isOpen, setIsOpen] = useState(false);
-    const [copied, setCopied] = useState('');
 
     const paymentMethods = [
-        { name: 'bKash', number: '01633323083', logoClass: 'bg-[#df1684]', logoText: 'b', textClass: 'text-[#df1684]' },
-        { name: 'Nagad', number: '01633323083', logoClass: 'bg-[#ef6c23]', logoText: 'ন', textClass: 'text-[#ef6c23]' },
-        { name: 'Rocket', number: '01633323083', logoClass: 'bg-[#7b2cbf]', logoText: 'R', textClass: 'text-[#7b2cbf]' },
+        { name: 'bKash', number: '01633323083', logo: '/payments/bkash.svg' },
+        { name: 'Nagad', number: '01633323083', logo: '/payments/nagad.webp' },
+        { name: 'Rocket', number: '01633323083', logo: '/payments/rocket.webp' },
     ];
-
-    async function copyNumber(method, number) {
-        try {
-            await navigator.clipboard.writeText(number);
-            setCopied(method);
-            window.setTimeout(() => setCopied(''), 1600);
-        } catch {
-            setCopied('');
-        }
-    }
 
     return (
         <footer className="mt-auto">
@@ -43,6 +32,7 @@ export function CoffeeFooter({ userName }) {
                             className="group flex items-center gap-4 text-left"
                             aria-label="Buy me a coffee"
                             aria-expanded={isOpen}
+                            aria-controls="coffee-payment-options"
                             onClick={() => setIsOpen((open) => !open)}
                         >
                             <span className="hidden text-right leading-tight sm:block">
@@ -59,35 +49,29 @@ export function CoffeeFooter({ userName }) {
                         </button>
                     </div>
 
-                    {isOpen && (
-                        <div className="relative mt-7 rounded-2xl border border-white/25 bg-white p-4 shadow-xl sm:p-5">
-                            <p className="mb-4 text-center text-sm font-semibold text-slate-700 sm:text-left">
-                                পছন্দের মাধ্যমে কফির জন্য সাপোর্ট করুন
-                            </p>
-                            <div className="grid gap-3 sm:grid-cols-3">
-                                {paymentMethods.map((method) => (
-                                    <button
-                                        type="button"
-                                        key={method.name}
-                                        onClick={() => copyNumber(method.name, method.number)}
-                                        className="flex min-h-20 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white hover:shadow-md"
-                                        aria-label={`${method.name} number ${method.number}. Click to copy`}
-                                    >
-                                        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${method.logoClass} text-xl font-black text-white shadow-sm`}>
-                                            {method.logoText}
-                                        </span>
-                                        <span className="min-w-0">
-                                            <span className={`block text-sm font-extrabold ${method.textClass}`}>{method.name}</span>
-                                            <span className="mt-0.5 block font-mono text-[15px] font-bold text-slate-800">{method.number}</span>
-                                        </span>
-                                        <span className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-slate-500">
-                                            {copied === method.name ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
-                                        </span>
-                                    </button>
-                                ))}
+                    <div
+                        id="coffee-payment-options"
+                        aria-hidden={!isOpen}
+                        className={`relative grid overflow-hidden transition-[grid-template-rows,opacity,margin] duration-500 ease-in-out motion-reduce:transition-none ${
+                            isOpen ? 'mt-7 grid-rows-[1fr] opacity-100' : 'mt-0 grid-rows-[0fr] opacity-0'
+                        }`}
+                    >
+                        <div className="min-h-0 overflow-hidden">
+                            <div className="rounded-2xl border border-white/25 bg-white p-4 shadow-xl sm:p-5">
+                                <div className="grid gap-3 sm:grid-cols-3">
+                                    {paymentMethods.map((method) => (
+                                        <div
+                                            key={method.name}
+                                            className="flex min-h-20 items-center justify-center gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"
+                                        >
+                                            <img src={method.logo} alt={`${method.name} logo`} className="h-10 w-16 object-contain" />
+                                            <span className="font-mono text-[15px] font-bold text-slate-800">{method.number}</span>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         </div>
-                    )}
+                    </div>
                 </section>
 
                 <div className="flex flex-col items-center justify-between gap-2 pt-5 text-[13px] text-muted-foreground sm:flex-row">
