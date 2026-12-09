@@ -11,11 +11,14 @@ import { CoffeeFooter } from '@/components/CoffeeFooter';
 import { DEPARTMENTS } from '@/data/departments';
 import { QuestionCard } from '@/components/question/question-card';
 const SAMPLE_QUESTIONS = [
-    { _id: 'sample-cse-1', department: 'CSE', year: '2025', term: 'Spring', title: 'Data Structures and Algorithms', courseCode: 'CSE-2203', examType: 'MID TERM', downloads: 00, isSample: true },
-    { _id: 'sample-cse-2', department: 'CSE', year: '2024', term: 'Fall', title: 'Database Management Systems', courseCode: 'CSE-3105', examType: 'SEM FINAL', downloads: 00, isSample: true },
-    { _id: 'sample-eee-1', department: 'EEE', year: '2025', term: 'Fall', title: 'Electrical Circuit Theory', courseCode: 'EEE-2101', examType: 'FINAL', downloads: 00, isSample: true },
-    { _id: 'sample-civil-1', department: 'CIVIL', year: '2024', term: 'Spring', title: 'Surveying and Levelling', courseCode: 'CE-1203', examType: 'MID TERM', downloads: 00, isSample: true },
-    { _id: 'sample-bba-1', department: 'BBA', year: '2025', term: 'Spring', title: 'Principles of Marketing', courseCode: 'BBA-2204', examType: 'SEM FINAL', downloads: 00, isSample: true },
+    { _id: 'sample-fall-26', department: 'CSE', year: '2026', term: 'FALL', title: 'FALL-26 all question', examType: 'SEM FINAL', downloads: 0, isSample: true },
+    { _id: 'sample-spring-26', department: 'EEE', year: '2026', term: 'SPRING', title: 'SPRING-26 all question', examType: 'SEM FINAL', downloads: 0, isSample: true },
+    { _id: 'sample-fall-25', department: 'CIVIL', year: '2025', term: 'FALL', title: 'FALL-25 all question', examType: 'SEM FINAL', downloads: 0, isSample: true },
+    { _id: 'sample-spring-25', department: 'BBA', year: '2025', term: 'SPRING', title: 'SPRING-25 all question', examType: 'SEM FINAL', downloads: 0, isSample: true },
+    { _id: 'sample-fall-24', department: 'CSE', year: '2024', term: 'FALL', title: 'FALL-24 all question', examType: 'SEM FINAL', downloads: 0, isSample: true },
+    { _id: 'sample-spring-24', department: 'EEE', year: '2024', term: 'SPRING', title: 'SPRING-24 all question', examType: 'SEM FINAL', downloads: 0, isSample: true },
+    { _id: 'sample-fall-23', department: 'CIVIL', year: '2023', term: 'FALL', title: 'FALL-23 all question', examType: 'SEM FINAL', downloads: 0, isSample: true },
+    { _id: 'sample-spring-23', department: 'BBA', year: '2023', term: 'SPRING', title: 'SPRING-23 all question', examType: 'SEM FINAL', downloads: 0, isSample: true },
 ];
 /** Tilted final-examination paper visual (Figma stats section). */
 function ExamPaperVisual() {
@@ -29,7 +32,7 @@ export default function QuestionBankPage() {
     const questions = SAMPLE_QUESTIONS;
     const stats = {
         papers: questions.length,
-        latest: 'Fall 2025',
+        latest: 'FALL 2026',
         departments: new Set(questions.map((question) => question.department)).size,
     };
     const loading = false;
