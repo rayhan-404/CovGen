@@ -78,8 +78,14 @@ function EditorInner() {
     const previewWrapRef = useRef(null);
     const [scale, setScale] = useState(1);
     const [previewH, setPreviewH] = useState(1123);
-    const autoFields = useMemo(() => style?.fields.filter((f) => f.auto) ?? [], [style]);
-    const manualFields = useMemo(() => style?.fields.filter((f) => !f.auto) ?? [], [style]);
+    const autoFields = useMemo(
+        () => (sessionUser ? style?.fields.filter((f) => f.auto) : []) ?? [],
+        [style, sessionUser],
+    );
+    const manualFields = useMemo(
+        () => style?.fields.filter((f) => !f.auto || !sessionUser) ?? [],
+        [style, sessionUser],
+    );
     // load style
     useEffect(() => {
         if (localStyle)
